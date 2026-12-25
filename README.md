@@ -59,9 +59,9 @@ Stark Vehicle Closet is a resource that allows for players to change their outfi
 1. QBCore
 2. Qbox
 
-> [!WARNING]
+## Warning
 
-> - The QBCore Framework Has Been Shutdown By Its Lead Developer And Owner. It Is Highly Recommended To Use The Qbox Framework Instead!
+- The QBCore Framework Has Been Shutdown By Its Lead Developer And Owner. It Is Highly Recommended To Use The Qbox Framework Instead!
 
 # Dependencies
 
