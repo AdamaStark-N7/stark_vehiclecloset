@@ -1,4 +1,4 @@
-if not lib.checkDependency('ox_lib', '3.40.0', true) then return end
+if not lib.checkDependency('ox_lib', '3.43.2', true) then return end
 
 local Config = require 'shared.config'
 
@@ -578,6 +578,41 @@ local function hasKeys(vehicle)
                         SetVehicleDoorShut(vehicle, 5, false)
                     end
                 end
+            elseif Config.VehicleKeys.type == 'jg' then
+                local hasKey = exports["jg-vehiclekeys"]:hasKeys(plate)
+                if hasKey then
+                    vehicleClosetProgress(vehicle)
+                else
+                    -- Player Doesn't Have Keys
+                    if Config.Notify == 'qb' then
+                        QBCore.Functions.Notify(locale('error.vehicle_keys_error_description'), 'error', 5000)
+                        Wait(2000)
+                        SetVehicleDoorShut(vehicle, 5, false)
+                    elseif Config.Notify == 'ox' then
+                        lib.notify({
+                            title = locale('error.vehicle_keys_error_title'),
+                            description = locale('error.vehicle_keys_error_description'),
+                            duration = 5000,
+                            position = 'center-right',
+                            type = 'error'
+                        })
+                        Wait(2000)
+                        SetVehicleDoorShut(vehicle, 5, false)
+                    elseif Config.Notify == 'lation' then
+                        lation_ui:notify({
+                            title = locale('error.vehicle_keys_error_title'),
+                            message = locale('error.vehicle_keys_error_description'),
+                            type = 'error',
+                            duration = 5000,
+                            position = 'center-right'
+                        })
+                        Wait(2000)
+                        SetVehicleDoorShut(vehicle, 5, false)
+                    else
+                        lib.print.error(locale('error.notification_warning'))
+                        SetVehicleDoorShut(vehicle, 5, false)
+                    end
+                end
             else
                 -- Unsupported Vehicle Key Resource
                 if Config.Notify == 'qb' then
@@ -650,6 +685,37 @@ local function hasKeys(vehicle)
             elseif Config.VehicleKeys.type == 'wasabi' then
                 local wasabi_carlock = exports.wasabi_carlock
                 local hasKey = wasabi_carlock:HasKey(plate)
+                if hasKey then
+                    vehicleClosetProgress(vehicle)
+                else
+                    -- Player Doesn't Have Keys
+                    if Config.Notify == 'ox' then
+                        lib.notify({
+                            title = locale('error.vehicle_keys_error_title'),
+                            description = locale('error.vehicle_keys_error_description'),
+                            duration = 5000,
+                            position = 'center-right',
+                            type = 'error'
+                        })
+                        Wait(2000)
+                        SetVehicleDoorShut(vehicle, 5, false)
+                    elseif Config.Notify == 'lation' then
+                        lation_ui:notify({
+                            title = locale('error.vehicle_keys_error_title'),
+                            message = locale('error.vehicle_keys_error_description'),
+                            type = 'error',
+                            duration = 5000,
+                            position = 'center-right'
+                        })
+                        Wait(2000)
+                        SetVehicleDoorShut(vehicle, 5, false)
+                    else
+                        lib.print.error(locale('error.notification_warning'))
+                        SetVehicleDoorShut(vehicle, 5, false)
+                    end
+                end
+            elseif Config.VehicleKeys.type == 'jg' then
+                local hasKey = exports["jg-vehiclekeys"]:hasKeys(plate)
                 if hasKey then
                     vehicleClosetProgress(vehicle)
                 else
